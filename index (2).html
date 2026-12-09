@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NexaFive: laboratorio de álgebra lineal</title>
+<meta name="claude:search" content="Calculadora de álgebra lineal con casos de la empresa NexaFive Telecomunicaciones. Resuelve paso a paso y con gráficas sistemas, Gauss-Jordan, rango, autovalores, diagonalización, SVD y QR.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f7fc;--sf:#fff;--tx:#0d2145;--mu:#526381;--ln:#cdd9ea;--az:#0b4ea2;--ci:#129be0;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#08142b;--sf:#10213f;--tx:#e7f0ff;--mu:#9db0d0;--ln:#284066;--az:#55b8f5;--on:#06162f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#08142b;--sf:#10213f;--tx:#e7f0ff;--mu:#9db0d0;--ln:#284066;--az:#55b8f5;--on:#06162f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}
+header{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:4px solid var(--ci);padding-bottom:12px}
+header img{background:#fff;padding:8px;border-radius:8px;width:150px}
+h1{font-size:1.5rem;margin:0;line-height:1.2}h2{font-size:1.15rem;margin:0 0 4px}h3{font-size:1rem;margin:16px 0 4px;color:var(--az)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+button,select,input{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:7px 11px}
+button{cursor:pointer}button[aria-pressed=true],.go{background:var(--az);color:var(--on);border-color:var(--az)}
+:focus-visible{outline:3px solid var(--ci)}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:16px;margin-bottom:14px;overflow-x:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.grid{display:grid;gap:5px;width:max-content}.grid input{width:74px;text-align:center;background:var(--bg)}.grid input.b{border:2px solid var(--ci)}
+table{border-collapse:collapse;border-inline:2px solid var(--tx);margin:6px 0}td{padding:2px 10px;text-align:right;font-variant-numeric:tabular-nums}
+.m{overflow-x:auto}.note{color:var(--mu)}.res{border-left:4px solid var(--ci);padding-left:12px}
+</style></head><body><main>
+<header><img src="data:image/png;base64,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" alt="Logo de NexaFive Telecomunicaciones"><div><h1>Laboratorio de álgebra lineal</h1><div class="note">Resuelve problemas de red paso a paso, con gráficas</div></div></header>
+<nav id="nav"></nav>
+<section><h2 id="t"></h2><p id="ctx"></p>
+<div class="row"><label>Filas <select id="r"></select></label><label>Columnas <select id="c"></select></label><span id="kw"><label>Meses (k) <input id="k" type="number" min="0" max="500" value="12" style="width:80px"></label></span></div>
+<p class="note" id="hint"></p><div class="m"><div class="grid" id="g"></div></div>
+<div class="row"><button class="go" id="go">Resolver</button><button id="ex">Cargar caso NexaFive</button><button id="cl">Vaciar</button></div></section>
+<section id="out" aria-live="polite"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id),E=1e-9;
+const M=[
+{n:'Sistemas lineales',b:1,x:'Asignación de ancho de banda: x1, x2, x3 son los Gbps para planes Hogar, Pyme y Corporativo. Cada ecuación es un límite de capacidad, costo o prioridad que debe cumplirse exactamente.',A:[[1,1,1],[2,1,3],[1,3,2]],v:[60,130,115]},
+{n:'Gauss',b:1,x:'Compra de equipos: x1 routers, x2 antenas y x3 switches. Las ecuaciones son horas de instalación, consumo eléctrico y puertos disponibles.',A:[[2,3,1],[4,1,2],[3,2,3]],v:[175,225,260]},
+{n:'Gauss-Jordan',b:1,x:'Tráfico en tres torres: x1, x2, x3 es la carga (Gbps) de cada torre, medida desde tres puntos de control.',A:[[1,2,1],[2,1,1],[1,1,3]],v:[75,80,110]},
+{n:'Rango y solución general',b:1,x:'Monitoreo de enlaces: x1, x2, x3 es el tráfico de tres enlaces. El rango indica cuántas mediciones aportan información nueva.',A:[[1,1,0],[0,1,1],[1,2,1]],v:[50,70,120]},
+{n:'Autovalores',sq:1,x:'Migración mensual de clientes entre 3G, 4G y 5G (cada columna suma 1). El autovalor 1 revela la distribución estable del mercado.',A:[[.8,.05,.02],[.15,.85,.03],[.05,.1,.95]]},
+{n:'Diagonalización',sq:1,b:1,k:1,bn:'x0',x:'Proyección de clientes 4G y 5G: A es la transición mensual y x0 los clientes actuales. Con A = P D P⁻¹ se calcula Aᵏx0.',A:[[.8,.05],[.2,.95]],v:[7000,3000]},
+{n:'SVD',x:'Calidad de señal: cada fila es una antena y cada columna una zona. Los valores singulares muestran los patrones dominantes de cobertura.',A:[[90,70,40],[80,65,35],[30,50,85]]},
+{n:'QR',b:1,bn:'y',x:'Receptor MIMO: H (la matriz) es el canal entre antenas e y la señal recibida. QR recupera los símbolos transmitidos x resolviendo R x = Qᵀy.',A:[[.9,.3],[.2,.8],[.4,.5]],v:[.6,-.6,-.1]}
+];
+let cur=0;
+const COL=['#129be0','#e8871e','#2fa66a','#c0508f','#8a6fe0','#b0a11c'];
+const wrap=(t,body,leg='')=>`<h3>${t}</h3><svg viewBox="0 0 600 300" style="width:100%;min-width:300px;font-size:13px;fill:currentColor" role="img" aria-label="${t}">${body}</svg>${leg}`;
+const legend=n=>'<div class="row">'+n.map((s,i)=>`<span><b style="color:${COL[i%6]}">■</b> ${s}</span>`).join('')+'</div>';
+function bars(t,lab,v){
+ const hi=Math.max(0,...v),lo=Math.min(0,...v),d=hi-lo||1,Y=y=>30+(hi-y)/d*220,w=560/v.length;
+ return wrap(t,v.map((y,i)=>`<rect x="${20+i*w+w*.15}" y="${Math.min(Y(y),Y(0))}" width="${w*.7}" height="${Math.abs(Y(y)-Y(0))}" fill="${COL[i%6]}"/><text x="${20+i*w+w/2}" y="${y<0?Y(y)+15:Y(y)-6}" text-anchor="middle">${f(+y.toFixed(2))}</text><text x="${20+i*w+w/2}" y="292" text-anchor="middle">${lab[i]}</text>`).join('')+`<line x1="20" x2="580" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor"/>`)
+}
+function lines(t,S,xl,xr,yr,dot){
+ const X=x=>70+(x-xr[0])/(xr[1]-xr[0]||1)*510,Y=y=>260-(y-yr[0])/(yr[1]-yr[0]||1)*240;
+ let g='';for(let i=0;i<=4;i++){let x=xr[0]+i*(xr[1]-xr[0])/4,y=yr[0]+i*(yr[1]-yr[0])/4;g+=`<line x1="70" x2="580" y1="${Y(y)}" y2="${Y(y)}" stroke="currentColor" opacity=".2"/><text x="64" y="${Y(y)+4}" text-anchor="end">${f(+y.toFixed(1))}</text><text x="${X(x)}" y="277" text-anchor="middle">${f(+x.toFixed(1))}</text>`}
+ g+=`<text x="325" y="296" text-anchor="middle">${xl}</text><svg x="70" y="20" width="510" height="240" viewBox="70 20 510 240">`+S.map((s,i)=>`<polyline fill="none" stroke="${COL[i%6]}" stroke-width="3" points="${s.p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`).join('')+(dot?`<circle cx="${X(dot[0])}" cy="${Y(dot[1])}" r="6"/>`:'')+'</svg>';
+ return wrap(t,g,legend(S.map(s=>s.n)))
+}
+const range=v=>{let a=Math.min(...v),b=Math.max(...v),m=(b-a)*.1||1;return[a-m,b+m]};
+const names=(v,p='x')=>v.map((_,i)=>p+(i+1));
+function solve(A,b){const n=A[0].length,R=reduce(A.map((r,i)=>[...r,b[i]]),n+1,true);if(R.piv.includes(n))return{};const x=Array(n).fill(0);R.piv.forEach((c,i)=>x[c]=R.A[i][n]);return{x,N:nullspace(R.A,R.piv,n)}}
+function charts(A,b){
+ const n=A[0].length;
+ if(cur<4){
+  const{x,N}=solve(A,b);let h='';
+  if(n==2){
+   const c=x||[0,0],s=Math.max(5,...c.map(Math.abs))*.8,xr=[c[0]-s,c[0]+s],yr=[c[1]-s,c[1]+s];
+   h+=lines('Rectas del sistema (horizontal x1, vertical x2)',A.map((r,i)=>({n:'Ecuación '+(i+1),p:Math.abs(r[1])>E?xr.map(u=>[u,(b[i]-r[0]*u)/r[1]]):Math.abs(r[0])>E?yr.map(v=>[b[i]/r[0],v]):[]})),'x1',xr,yr,x&&!N.length?x:null)
+  }
+  if(x&&!N.length)h+=bars('Valores de la solución',names(x),x);
+  else if(x&&N.length==1){const t=[-50,150],S=x.map((v,i)=>({n:'x'+(i+1),p:t.map(u=>[u,v+u*N[0][i]])}));h+=lines('Cómo cambia cada variable según t',S,'t',t,range(S.flatMap(s=>s.p.map(q=>q[1]))))}
+  return h||'<p class="note">No hay una gráfica de solución para este caso.</p>'
+ }
+ if(cur==4){const G=eigen(A).groups;return bars('Magnitud de cada autovalor |λ|',names(G,'λ'),G.map(g=>Math.hypot(g.re,g.im)))}
+ if(cur==5){
+  const k=Math.max(0,Math.min(500,Math.round(+$('k').value||0)));let x=b.slice(),H=[x];
+  for(let i=0;i<k;i++){x=A.map(r=>r.reduce((s,v,j)=>s+v*x[j],0));H.push(x)}
+  const all=H.flat();if(!k||!all.every(isFinite))return bars('Estado actual',names(b,'Estado '),b);
+  return lines('Proyección mes a mes',b.map((_,j)=>({n:A.length==2?['4G','5G'][j]:'Estado '+(j+1),p:H.map((s,i)=>[i,s[j]])})),'Meses',[0,k],range(all))
+ }
+ if(cur==6){const v=eigen(mul(T(A),A)).groups.flatMap(g=>Array(g.m).fill(Math.max(0,g.re))),t=v.reduce((a,c)=>a+c,0);return t?bars('Energía por valor singular (%)',names(v,'σ'),v.map(e=>100*e/t)):''}
+ const{x,N}=solve(mul(T(A),A),mul(T(A),col(b)).map(r=>r[0]));
+ if(!x||N.length)return'';
+ const est=mul(A,col(x));
+ return bars('Símbolos estimados',names(x),x)+lines('Señal recibida frente a señal reconstruida',[{n:'Recibida (y)',p:b.map((v,i)=>[i+1,v])},{n:'Reconstruida (H·x)',p:est.map((r,i)=>[i+1,r[0]])}],'Antena receptora',[1,Math.max(2,b.length)],range([...b,...est.flat()]))
+}
+
+const f=x=>{if(Math.abs(x)<1e-8)return'0';let r=Math.round(x);return Math.abs(x-r)<1e-7?''+r:''+(+x.toFixed(4))};
+const mat=(A,t='')=>`${t?`<h3>${t}</h3>`:''}<div class="m"><table>${A.map(r=>'<tr>'+r.map(v=>`<td>${typeof v=='number'?f(v):v}</td>`).join('')+'</tr>').join('')}</table></div>`;
+const T=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));
+const col=v=>v.map(x=>[x]);
+const I=n=>[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>+(i==j)));
+const p=s=>`<p>${s}</p>`,res=s=>`<h3>Resultado</h3><div class="res">${s}</div>`;
+function reduce(A0,cols,jordan,tol){
+ let A=A0.map(r=>r.slice()),piv=[],h='',r=0,m=A.length;
+ const big=Math.max(1,...A.flat().map(Math.abs));tol=tol||E*big;
+ const show=s=>h+=p(s)+mat(A);
+ for(let c=0;c<cols&&r<m;c++){
+  let q=r;for(let i=r+1;i<m;i++)if(Math.abs(A[i][c])>Math.abs(A[q][c]))q=i;
+  if(Math.abs(A[q][c])<=tol){for(let i=r;i<m;i++)A[i][c]=0;continue}
+  if(q!=r){[A[q],A[r]]=[A[r],A[q]];show(`Intercambiar F${r+1} y F${q+1}`)}
+  if(jordan&&Math.abs(A[r][c]-1)>E){let d=A[r][c];A[r]=A[r].map(v=>v/d);show(`F${r+1} ← F${r+1} / (${f(d)})`)}
+  for(let i=jordan?0:r+1;i<m;i++){if(i==r)continue;let k=A[i][c]/A[r][c];if(Math.abs(k)<E)continue;
+   A[i]=A[i].map((v,j)=>v-k*A[r][j]);A[i][c]=0;show(`F${i+1} ← F${i+1} − (${f(k)})·F${r+1}`)}
+  piv.push(c);r++;
+ }
+ return{A,piv,h}
+}
+function nullspace(R,piv,n){return[...Array(n).keys()].filter(j=>!piv.includes(j)).map(j=>{let v=Array(n).fill(0);v[j]=1;piv.forEach((c,i)=>v[c]=-R[i][j]);return v})}
+const vec=v=>'('+v.map(f).join(', ')+')';
+function system(A,b,mode){
+ const n=A[0].length,Ab=A.map((r,i)=>[...r,b[i]]),J=reduce(Ab,n,true),ra=J.piv.length,rab=reduce(Ab,n+1,true).piv.length;
+ let h='<h3>Matriz aumentada [A | b]</h3>'+mat(Ab);
+ if(mode==1){let G=reduce(Ab,n,false);h+='<h3>Eliminación Gaussiana</h3>'+G.h+mat(G.A,'Forma escalonada')}
+ else h+='<h3>Gauss-Jordan</h3>'+J.h+mat(J.A,'Forma escalonada reducida');
+ h+=p(`rango(A) = ${ra}, rango([A|b]) = ${rab}, incógnitas = ${n}`);
+ if(mode==3){
+  h+=p(`Nulidad = ${n-ra}. Columnas de A linealmente ${ra==n?'independientes':'dependientes'}. Filas ${ra==A.length?'independientes':'dependientes'}.`);
+  for(let j=0;j<n;j++)if(!J.piv.includes(j))h+=p(`C${j+1} = `+(J.piv.map((c,i)=>`(${f(J.A[i][j])})·C${c+1}`).join(' + ')||'vector cero'));
+ }
+ if(rab>ra)return h+res('<b>Sistema incompatible: no tiene solución.</b> En la red, las restricciones o mediciones se contradicen: revisa los datos.');
+ const x=Array(n).fill(0);J.piv.forEach((c,i)=>x[c]=J.A[i][n]);
+ if(ra==n){
+  if(mode==1)h+=p('Por sustitución hacia atrás se obtiene la solución.');
+  return h+res(`<b>Solución única:</b> ${x.map((v,i)=>`x${i+1} = ${f(v)}`).join(', ')}`+p('Verificación A·x:')+mat(mul(A,col(x)))+(x.some(v=>v<-1e-8)?p('Hay valores negativos: matemáticamente son válidos, pero no como cantidad física de equipos o tráfico.'):p('Estos son los valores que cumplen todas las condiciones de la red.')));
+ }
+ const N=nullspace(J.A,J.piv,n);
+ return h+res(`<b>Infinitas soluciones</b> (${N.length} parámetro(s) libre(s)).`+p(`x = ${vec(x)}`+N.map((v,i)=>` + t${i+1}·${vec(v)}`).join(''))+p('Faltan mediciones independientes para determinar un único estado de la red.'));
+}
+function eigen(A){
+ const n=A.length;let B=I(n),c=[1];
+ for(let k=1;k<=n;k++){let AB=mul(A,B),a=-AB.reduce((s,r,i)=>s+r[i],0)/k;c.push(a);B=AB.map((r,i)=>r.map((v,j)=>v+(i==j?a:0)))}
+ const C=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+ const S=1+Math.max(...c.slice(1).map((v,i)=>Math.abs(v)**(1/(i+1))));
+ let z=[...Array(n)].map((_,i)=>[S*Math.cos(2*Math.PI*i/n+.4),S*Math.sin(2*Math.PI*i/n+.4)]);
+ for(let it=0;it<800;it++)z=z.map((x,i)=>{let v=[1,0],d=[1,0];for(let k=1;k<=n;k++){v=C(v,x);v[0]+=c[k]}z.forEach((y,j)=>{if(i!=j)d=C(d,[x[0]-y[0],x[1]-y[1]])});let q=d[0]**2+d[1]**2||1e-30,s=C(v,[d[0]/q,-d[1]/q]);return[x[0]-s[0],x[1]-s[1]]});
+ const sc=Math.max(1,...A.flat().map(Math.abs)),groups=[];
+ z.forEach(x=>{let g=groups.find(g=>Math.hypot(g.re-x[0],g.im-x[1])<1e-4*sc);if(g){g.re=(g.re*g.m+x[0])/(g.m+1);g.im=(g.im*g.m+x[1])/(g.m+1);g.m++}else groups.push({re:x[0],im:x[1],m:1})});
+ groups.sort((a,b)=>b.re-a.re);
+ groups.forEach(g=>{g.cx=Math.abs(g.im)>1e-5*sc;if(!g.cx){let Q=reduce(A.map((r,i)=>r.map((v,j)=>v-(i==j?g.re:0))),n,true,1e-6*sc);g.V=nullspace(Q.A,Q.piv,n)}});
+ const poly=c.map((v,i)=>`${i?(v<0?' − ':' + '):''}${i?f(Math.abs(v)):''}${n-i?'λ'+(n-i>1?'^'+(n-i):''):''}`).join('');
+ return{groups,poly}
+}
+function eig(A,diag,x0){
+ const n=A.length,{groups,poly}=eigen(A);
+ let h=mat(A,'Matriz A')+'<h3>1. Polinomio característico det(λI − A) = 0</h3>'+p(poly+' = 0')+'<h3>2. Autovalores y 3. autovectores, (A − λI)v = 0</h3>';
+ groups.forEach(g=>h+=p(g.cx?`λ = ${f(g.re)} ${g.im<0?'−':'+'} ${f(Math.abs(g.im))}i (complejo, multiplicidad ${g.m})`:`<b>λ = ${f(g.re)}</b> (multiplicidad ${g.m}): `+g.V.map(vec).join(', ')));
+ if(!diag){
+  const stoch=A.flat().every(v=>v>=0)&&T(A).every(c=>Math.abs(c.reduce((a,b)=>a+b)-1)<1e-6),g=groups.find(g=>!g.cx&&Math.abs(g.re-1)<1e-5);
+  if(stoch&&g&&g.V.length==1){let s=g.V[0].reduce((a,b)=>a+b);h+=res('Distribución estable de clientes a largo plazo: '+g.V[0].map((v,i)=>`estado ${i+1}: ${f(100*v/s)} %`).join(', '))}
+  else{let m=Math.max(...groups.map(g=>Math.hypot(g.re,g.im)));h+=res(`Radio espectral = ${f(m)}. En un proceso repetido de la red, ${m>1+1e-6?'las magnitudes pueden crecer sin límite':m<1-1e-6?'el efecto se atenúa hasta cero':'el sistema se mantiene en el límite de estabilidad'}.`)}
+  return h
+ }
+ if(groups.some(g=>g.cx))return h+res('Tiene autovalores complejos: no es diagonalizable sobre los números reales.');
+ const V=[],L=[];groups.forEach(g=>g.V.slice(0,g.m).forEach(v=>{V.push(v);L.push(g.re)}));
+ if(V.length<n)return h+res('No es diagonalizable: no hay suficientes autovectores independientes.');
+ const P=T(V),D=I(n).map((r,i)=>r.map(v=>v*L[i])),Pi=reduce(P.map((r,i)=>[...r,...I(n)[i]]),n,true).A.map(r=>r.slice(n));
+ const k=Math.max(0,Math.min(500,Math.round(+$('k').value||0))),xk=mul(mul(P,D.map(r=>r.map((v,j)=>v?v**k:0))),mul(Pi,col(x0)));
+ // Con λ = 0 y k = 0, Aᵏ es la identidad
+ return h+mat(P,'P (autovectores en columnas)')+mat(D,'D')+mat(Pi,'P⁻¹')+mat(mul(mul(P,D),Pi),'Verificación P D P⁻¹')+res(p(`Estado después de ${k} meses, x = A^${k}·x0:`)+mat(k?xk:col(x0)))
+}
+function svd(A){
+ const tr=A.length<A[0].length,B=tr?T(A):A,n=B[0].length;let U=T(B),V=I(n);
+ const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+ for(let s=0;s<60;s++)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  let a=dot(U[i],U[i]),b=dot(U[j],U[j]),g=dot(U[i],U[j]);if(Math.abs(g)<=1e-14*Math.sqrt(a*b))continue;
+  let z=(b-a)/(2*g),t=(z<0?-1:1)/(Math.abs(z)+Math.hypot(1,z)),c=1/Math.hypot(1,t),q=c*t;
+  for(let M2 of[U,V]){let x=M2[i],y=M2[j];M2[i]=x.map((v,k)=>c*v-q*y[k]);M2[j]=x.map((v,k)=>q*v+c*y[k])}
+ }
+ let L=U.map((u,i)=>({s:Math.hypot(...u),u,v:V[i]})).sort((a,b)=>b.s-a.s);
+ L=L.filter(o=>o.s>1e-9*L[0].s&&o.s>0);
+ if(!L.length)return res('La matriz es nula: todos los valores singulares son 0.');
+ let Um=T(L.map(o=>o.u.map(v=>v/o.s))),Vm=T(L.map(o=>o.v));if(tr)[Um,Vm]=[Vm,Um];
+ const S=L.map((o,i)=>L.map((_,j)=>i==j?o.s:0)),tot=L.reduce((a,o)=>a+o.s**2,0);
+ return mat(A,'Matriz A')+mat(mul(T(A),A),'1. Calcular AᵀA (sus autovalores son σ²)')+p('2. σ = √λ: '+L.map((o,i)=>`σ${i+1} = ${f(o.s)}`).join(', '))+mat(Um,'3. U')+mat(S,'Σ')+mat(T(Vm),'Vᵀ')+p('SVD compacta (solo σ distintos de cero), calculada con rotaciones de Jacobi.')+mat(mul(mul(Um,S),T(Vm)),'Verificación U Σ Vᵀ')+res(`Rango = ${L.length}. El primer patrón concentra ${f(100*L[0].s**2/tot)} % de la energía de la señal.`+mat(mul(col(Um.map(r=>r[0])),[Vm.map(r=>r[0]*L[0].s)]),'Aproximación de rango 1 (datos comprimidos)'))
+}
+function qr(A,b){
+ const cs=T(A),Q=[],R=[],n=cs.length;let h=mat(A,'Matriz A')+'<h3>Gram-Schmidt</h3>';
+ cs.forEach((a,j)=>{let u=a.slice();Q.forEach((q,i)=>{let r=q.reduce((s,v,k)=>s+v*u[k],0);R[i][j]=r;u=u.map((v,k)=>v-r*q[k])});
+  let l=Math.hypot(...u);h+=p(`u${j+1} = ${vec(u)}, norma = ${f(l)}`);
+  if(l>1e-9*Math.max(1,Math.hypot(...a))){Q.push(u.map(v=>v/l));R.push(Array(n).fill(0));R[R.length-1][j]=l}});
+ if(!Q.length)return res('La matriz es nula: no hay descomposición útil.');
+ const Qm=T(Q),Qb=mul(Q,col(b));h+=mat(Qm,'Q (columnas ortonormales)')+mat(R,'R (triangular superior)')+mat(mul(Qm,R),'Verificación Q R')+mat(Qb,'Qᵀy');
+ if(Q.length<n)return h+res('Las columnas son dependientes: no se pueden separar de forma única las señales transmitidas.');
+ const x=Array(n).fill(0);for(let i=n-1;i>=0;i--)x[i]=(Qb[i][0]-R[i].reduce((s,v,j)=>j>i?s+v*x[j]:s,0))/R[i][i];
+ return h+res(`Solución de mínimos cuadrados: ${x.map((v,i)=>`x${i+1} = ${f(v)}`).join(', ')}. Es la mejor estimación de las señales transmitidas.`)
+}
+function grid(A,v){
+ const m=+$('r').value,n=+$('c').value,o=M[cur];
+ $('g').style.gridTemplateColumns=`repeat(${n+(o.b?1:0)},auto)`;$('g').innerHTML='';
+ for(let i=0;i<m;i++)for(let j=0;j<n+(o.b?1:0);j++){let e=document.createElement('input'),b=j==n;e.value=(b?v?.[i]:A?.[i]?.[j])??'';e.placeholder=b?(o.bn||'b')+(i+1):`a${i+1}${j+1}`;e.setAttribute('aria-label',e.placeholder);if(b)e.className='b';$('g').append(e)}
+}
+function load(){const o=M[cur];$('r').value=o.A.length;$('c').value=o.A[0].length;$('k').value=12;grid(o.A,o.v);$('out').innerHTML='<p class="note">Pulsa «Resolver» para ver el procedimiento.</p>'}
+function pick(i){cur=i;const o=M[i];[...$('nav').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('t').textContent=o.n;$('ctx').textContent=o.x;$('kw').hidden=!o.k;
+ $('hint').textContent='Admite enteros, decimales con punto o coma y fracciones (1/2).'+(o.b?` La columna con borde celeste es el vector ${o.bn||'b'}.`:'')+(o.sq?' La matriz debe ser cuadrada.':'');load()}
+const num=s=>{const a=s.trim().replace(/,/g,'.').split('/').map(x=>x.trim()===''?NaN:Number(x)),v=a.length==2?a[0]/a[1]:a.length==1?a[0]:NaN;if(!isFinite(v))throw 1;return v};
+$('go').onclick=()=>{const o=M[cur],n=+$('c').value,w=n+(o.b?1:0);let A=[],b=[];
+ try{[...$('g').children].forEach((e,k)=>{let i=Math.floor(k/w),j=k%w;if(j==n)b[i]=num(e.value);else(A[i]=A[i]||[])[j]=num(e.value)})}catch{$('out').innerHTML=p('Completa todas las casillas con números válidos.');return}
+ $('out').innerHTML=cur<4?system(A,b,cur):cur==4?eig(A):cur==5?eig(A,true,b):cur==6?svd(A):qr(A,b);
+ $('out').insertAdjacentHTML('afterbegin','<h2>Gráficas</h2>'+charts(A,b)+'<h2>Procedimiento</h2>')};
+for(const id of['r','c']){$(id).innerHTML=[1,2,3,4,5,6].map(i=>`<option>${i}</option>`).join('');$(id).onchange=e=>{if(M[cur].sq)$('r').value=$('c').value=e.target.value;grid();$('out').innerHTML=''}}
+M.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.n;b.onclick=()=>pick(i);$('nav').append(b)});
+$('ex').onclick=load;$('cl').onclick=()=>{grid();$('out').innerHTML=''};
+pick(0);
+</script></body></html>
